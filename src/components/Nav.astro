@@ -24,9 +24,9 @@ const showBlogLink = !(variant === 'page' && back.href.startsWith('/blog/'));
     {showBlogLink && <a href="/blog/" class="nav-link" aria-current={inBlog ? 'page' : undefined}>Blog</a>}
     {variant === 'home' ? (
       <>
-        <a href="/brand" class="nav-link">Brand Kit</a>
+        <a href="/brand" class="nav-link desktop-only">Brand Kit</a>
         <a href={DOWNLOAD_URL} class="nav-cta" aria-label="Download on the App Store">
-          Download Free
+          Download<span class="cta-extra"> Free</span>
         </a>
       </>
     ) : (
@@ -41,6 +41,7 @@ const showBlogLink = !(variant === 'page' && back.href.startsWith('/blog/'));
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--sp-3);
     padding: 0 var(--sp-6);
     height: 64px;
     background: rgba(255,255,255,0.82);
@@ -80,6 +81,10 @@ const showBlogLink = !(variant === 'page' && back.href.startsWith('/blog/'));
 
   .nav-icon img { width: 100%; height: 100%; object-fit: cover; }
 
+  .nav-title,
+  .nav-cta,
+  .nav-back { white-space: nowrap; }
+
   .nav-title {
     font-size: var(--text-headline);
     font-weight: var(--font-semibold);
@@ -102,8 +107,16 @@ const showBlogLink = !(variant === 'page' && back.href.startsWith('/blog/'));
   .nav-link:hover,
   .nav-link[aria-current='page'] { color: var(--brand-orange); }
 
+  /* Phones: Brand Kit lives in the footer; tighten spacing so Blog fits */
   @media (max-width: 480px) {
-    .nav-link { display: none; }
+    .nav { padding: 0 var(--sp-4); }
+    .nav-link.desktop-only,
+    .cta-extra { display: none; }
+  }
+
+  /* Very narrow phones: the icon alone identifies the app */
+  @media (max-width: 360px) {
+    .nav-title { display: none; }
   }
 
   .nav-cta {
