@@ -54,6 +54,17 @@ import ScreenshotRow from '../../components/mdx/ScreenshotRow.astro';
 
 Images and other static files go in `public/` and are referenced from the site root (`/Screenshots/…`).
 
+## Writing from an iPad (no terminal)
+
+Everything runs on GitHub, so Safari or the GitHub app is enough:
+
+1. **Create a draft** — repo → **Actions → New blog post → Run workflow**. Enter a title (description, tags and MDX are optional). A draft is committed to `main`; the run summary links straight to it.
+2. **Write** — open the file in [github.dev](https://github.dev) (open the repo in Safari and press `.`, or use the link in the run summary). It's VS Code in the browser with Markdown preview (`⌘⇧V`). Commit changes from the Source Control tab. Drafts stay unpublished.
+   To add images, drag them into `public/` in the github.dev file tree and reference them as `/name.png`.
+3. **Publish** — **Actions → Publish blog post → Run workflow**, enter the slug (the filename without `.md`/`.mdx`). It sets `draft: false`, stamps today's `pubDate`, commits, and deploys.
+
+You can also publish by hand: change `draft: true` to `false` and commit to `main`.
+
 ## Structure
 
 | Path | Purpose |

@@ -1,0 +1,68 @@
+name: New blog post
+
+# Run from the GitHub app or github.com (Actions → New blog post → Run workflow).
+# Creates a draft in src/content/blog/ and commits it to main. Drafts are not published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Post title
+        required: true
+      description:
+        description: One-sentence summary (post list, RSS, link previews)
+        required: false
+      tags:
+        description: Tags, comma-separated (optional)
+        required: false
+      mdx:
+        description: Use MDX (for Callout / ScreenshotRow components)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Create draft
+        id: create
+        env:
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
+          TAGS: ${{ inputs.tags }}
+          MDX: ${{ inputs.mdx }}
+        run: |
+          args=(--no-open)
+          [ -n "$DESCRIPTION" ] && args+=(--description "$DESCRIPTION")
+          [ -n "$TAGS" ] && args+=(--tags "$TAGS")
+          [ "$MDX" = "true" ] && args+=(--mdx)
+          node scripts/new-post.mjs "$TITLE" "${args[@]}"
+          file=$(git ls-files --others --exclude-standard src/content/blog | head -1)
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog
+          git commit -m "Add draft post: ${{ steps.create.outputs.file }}"
+          git push origin main
+      - name: Summary
+        env:
+          FILE: ${{ steps.create.outputs.file }}
+        run: |
+          {
+            echo "### Draft created: \`$FILE\`"
+            echo
+            echo "Edit it: https://github.dev/${{ github.repository }}/blob/main/$FILE"
+            echo
+            echo "When ready, run the **Publish blog post** workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
