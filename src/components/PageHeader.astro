@@ -1,0 +1,67 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  /** Max content width in px — match the page body below. */
+  width?: number;
+}
+
+const { eyebrow, title, description, width = 720 } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="page-header-inner" style={`max-width: ${width}px;`}>
+    <p class="page-eyebrow">{eyebrow}</p>
+    <h1 class="page-title">{title}</h1>
+    {description && <p class="page-desc">{description}</p>}
+    {Astro.slots.has('meta') && <div class="page-meta"><slot name="meta" /></div>}
+  </div>
+</header>
+
+<style>
+  .page-header {
+    background: var(--bg-secondary);
+    padding: var(--sp-16) var(--sp-6) var(--sp-12);
+    border-bottom: 0.5px solid var(--separator);
+  }
+
+  .page-header-inner {
+    margin: 0 auto;
+  }
+
+  .page-eyebrow {
+    font-size: var(--text-footnote);
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand-orange);
+    margin-bottom: var(--sp-3);
+  }
+
+  .page-title {
+    font-size: clamp(var(--text-title1), 5vw, var(--text-large-title));
+    font-weight: var(--font-heavy);
+    letter-spacing: -0.025em;
+    line-height: var(--lh-snug);
+    color: var(--label-primary);
+    margin-bottom: var(--sp-4);
+  }
+
+  .page-title:last-child { margin-bottom: 0; }
+
+  .page-desc {
+    font-size: var(--text-title3);
+    color: var(--label-secondary);
+    line-height: var(--lh-loose);
+    max-width: 540px;
+  }
+
+  .page-desc + .page-meta { margin-top: var(--sp-4); }
+
+  .page-meta {
+    font-size: var(--text-footnote);
+    color: var(--label-secondary);
+    line-height: var(--lh-loose);
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+type Props = ComponentProps<typeof BaseLayout> & {
+  eyebrow: string;
+  heading: string;
+  /** Shown under the heading; defaults to `description`. */
+  intro?: string;
+};
+
+const { eyebrow, heading, intro, ...base } = Astro.props;
+---
+
+<BaseLayout {...base}>
+  <PageHeader eyebrow={eyebrow} title={heading} description={intro ?? base.description}>
+    {Astro.slots.has('meta') && <Fragment slot="meta"><slot name="meta" /></Fragment>}
+  </PageHeader>
+
+  <main class="content" id="main">
+    <slot />
+  </main>
+</BaseLayout>
+
+<style>
+  .content {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--sp-12) var(--sp-6) var(--sp-20);
+  }
+</style>

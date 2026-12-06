@@ -1,0 +1,47 @@
+---
+interface Props {
+  shots: { src: string; alt: string }[];
+}
+
+const { shots } = Astro.props;
+---
+
+<div class="row" role="list">
+  {shots.map(({ src, alt }) => (
+    <figure role="listitem">
+      <img src={src} alt={alt} loading="lazy">
+    </figure>
+  ))}
+</div>
+
+<style>
+  .row {
+    display: flex;
+    gap: var(--sp-4);
+    margin: var(--sp-8) 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar { display: none; }
+
+  /* Centre when it fits; stay scrollable from the start when it doesn't */
+  figure:first-child { margin-left: auto; }
+  figure:last-child { margin-right: auto; }
+
+  figure {
+    flex: 0 0 auto;
+    width: 200px;
+    scroll-snap-align: start;
+  }
+
+  /* Higher specificity than .prose img */
+  .row figure img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 28px;
+    box-shadow: var(--shadow-lg);
+  }
+</style>

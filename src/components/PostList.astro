@@ -1,0 +1,87 @@
+---
+import TagList from './TagList.astro';
+import { formatDate, type Post } from '../lib/blog';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p class="empty">No posts yet — check back soon.</p>
+) : (
+  <ol class="posts">
+    {posts.map((post) => (
+      <li class="post">
+        <article>
+          <p class="post-date">
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            {post.data.draft && <span class="draft">Draft</span>}
+          </p>
+          <h2 class="post-title"><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
+          <p class="post-desc">{post.data.description}</p>
+          <TagList tags={post.data.tags} />
+        </article>
+      </li>
+    ))}
+  </ol>
+)}
+
+<style>
+  .posts {
+    list-style: none;
+  }
+
+  .post {
+    padding: var(--sp-8) 0;
+    border-bottom: 0.5px solid var(--separator);
+  }
+
+  .post:first-child { padding-top: 0; }
+  .post:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .post-date {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-footnote);
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.02em;
+    color: var(--label-secondary);
+    margin-bottom: var(--sp-2);
+  }
+
+  .draft {
+    font-size: var(--text-caption2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--system-red);
+  }
+
+  .post-title {
+    font-size: var(--text-title2);
+    font-weight: var(--font-bold);
+    letter-spacing: -0.02em;
+    line-height: var(--lh-snug);
+    color: var(--label-primary);
+    margin-bottom: var(--sp-2);
+  }
+
+  .post-title a { transition: color var(--dur-fast) var(--ease-out); }
+  .post-title a:hover { color: var(--brand-orange); }
+
+  .post-desc {
+    font-size: var(--text-body);
+    color: var(--label-secondary);
+    line-height: var(--lh-relaxed);
+    margin-bottom: var(--sp-4);
+  }
+
+  .post-desc:last-child { margin-bottom: 0; }
+
+  .empty {
+    color: var(--label-secondary);
+  }
+</style>

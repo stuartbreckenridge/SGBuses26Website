@@ -1,0 +1,43 @@
+---
+interface Props {
+  type?: 'note' | 'tip' | 'plus';
+  title?: string;
+}
+
+const icons = { note: 'ℹ️', tip: '💡', plus: '⭐' };
+const { type = 'note', title } = Astro.props;
+---
+
+<aside class:list={['callout', type]}>
+  <span class="icon" aria-hidden="true">{icons[type]}</span>
+  <div class="body">
+    {title && <p class="title"><strong>{title}</strong></p>}
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout {
+    display: flex;
+    gap: var(--sp-3);
+    margin: var(--sp-6) 0;
+    padding: var(--sp-4) var(--sp-5);
+    border-radius: var(--radius-md);
+    background: rgba(0,122,255,.08);
+  }
+
+  .callout.tip { background: rgba(52,199,89,.1); }
+  .callout.plus { background: rgba(255,149,0,.1); }
+
+  .icon { font-size: 20px; line-height: var(--lh-loose); }
+
+  .body .title {
+    font-weight: var(--font-semibold);
+    color: var(--label-primary);
+    margin-bottom: var(--sp-1);
+  }
+
+  /* Override .prose paragraph spacing inside the callout */
+  .body :global(p) { margin-bottom: var(--sp-2); }
+  .body :global(p:last-child) { margin-bottom: 0; }
+</style>

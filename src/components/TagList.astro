@@ -1,0 +1,54 @@
+---
+import { tagSlug } from '../lib/blog';
+
+interface Props {
+  tags: string[];
+  /** Optional post counts, keyed by tag name. */
+  counts?: Record<string, number>;
+}
+
+const { tags, counts } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="tags" aria-label="Tags">
+    {tags.map((tag) => (
+      <li>
+        <a class="tag" href={`/blog/tags/${tagSlug(tag)}`}>
+          {tag}
+          {counts?.[tag] !== undefined && <span class="count">{counts[tag]}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    height: 28px;
+    padding: 0 var(--sp-3);
+    font-size: var(--text-footnote);
+    font-weight: var(--font-semibold);
+    color: var(--brand-orange);
+    background: rgba(255,149,0,.1);
+    border-radius: var(--radius-full);
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+
+  .tag:hover { background: rgba(255,149,0,.18); }
+
+  .count {
+    font-weight: var(--font-regular);
+    color: var(--label-secondary);
+  }
+</style>
