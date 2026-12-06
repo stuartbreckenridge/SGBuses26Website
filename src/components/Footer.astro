@@ -1,0 +1,196 @@
+---
+import AppStoreBadge from './AppStoreBadge.astro';
+import { APP_ICON, AUTHOR } from '../consts';
+
+interface Props {
+  variant?: 'full' | 'compact';
+}
+
+const { variant = 'compact' } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+{variant === 'full' ? (
+  <footer class="footer full" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <div class="footer-logo">
+              <img src={APP_ICON} alt="Singapore Buses app icon">
+            </div>
+            <span class="footer-brand-name">Singapore Buses</span>
+          </div>
+          <p class="footer-tagline">
+            Your ultimate companion for navigating Singapore's bus network. Real-time, reliable, and beautifully designed.
+          </p>
+          <AppStoreBadge size="sm" />
+        </div>
+
+        <div>
+          <p class="footer-col-title">Features</p>
+          <ul class="footer-links">
+            <li><a href="#features">Real-Time Arrivals</a></li>
+            <li><a href="#features">Interactive Map</a></li>
+            <li><a href="#features">Route Maps</a></li>
+            <li><a href="#features">Look Around</a></li>
+            <li><a href="#plus">Singapore Buses+</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-legal">
+          © {year} {AUTHOR}. Data as precise as provided by LTA DataMall.
+        </p>
+        <nav class="footer-legal-links" aria-label="Site links">
+          <a href="/blog/">Blog</a>
+          <a href="/brand">Brand Kit</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+) : (
+  <footer class="footer compact" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy">© {year} {AUTHOR}</p>
+      <nav class="footer-legal-links" aria-label="Site links">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/brand">Brand Kit</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+)}
+
+<style>
+  .footer {
+    background: var(--bg-secondary);
+    border-top: 0.5px solid var(--separator);
+  }
+
+  /* ---- Full (home) ---- */
+  .footer.full { padding: var(--sp-16) var(--sp-6) var(--sp-10); }
+
+  .full .footer-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--sp-12);
+    margin-bottom: var(--sp-12);
+  }
+
+  .footer-brand-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+  }
+
+  .footer-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .footer-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .footer-brand-name {
+    font-size: var(--text-headline);
+    font-weight: var(--font-semibold);
+  }
+
+  .footer-tagline {
+    font-size: var(--text-subhead);
+    color: var(--label-secondary);
+    line-height: var(--lh-relaxed);
+    margin-bottom: var(--sp-6);
+  }
+
+  .footer-col-title {
+    font-size: var(--text-footnote);
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--label-secondary);
+    margin-bottom: var(--sp-4);
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .footer-links a {
+    font-size: var(--text-subhead);
+    color: var(--label-primary);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .footer-links a:hover { color: var(--brand-orange); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    padding-top: var(--sp-6);
+    border-top: 0.5px solid var(--separator);
+  }
+
+  .footer-legal {
+    font-size: var(--text-caption1);
+    color: var(--label-tertiary);
+  }
+
+  @media (max-width: 720px) {
+    .footer-top { grid-template-columns: 1fr; gap: var(--sp-8); }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ---- Compact (subpages) ---- */
+  .footer.compact { padding: var(--sp-8) var(--sp-6); }
+
+  .compact .footer-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+  }
+
+  .footer-copy {
+    font-size: var(--text-caption1);
+    color: var(--label-tertiary);
+  }
+
+  /* ---- Shared ---- */
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+  }
+
+  .footer-legal-links a {
+    font-size: var(--text-caption1);
+    color: var(--label-secondary);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .footer-legal-links a:hover { color: var(--brand-orange); }
+</style>

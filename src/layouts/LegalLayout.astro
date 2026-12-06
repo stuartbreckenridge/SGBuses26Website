@@ -1,0 +1,71 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Prose from '../components/Prose.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Effective / last-updated line shown under the title. */
+  meta: string;
+  toc: { id: string; label: string }[];
+}
+
+const { title, description, meta, toc } = Astro.props;
+---
+
+<BaseLayout title={`${title} — Singapore Buses`} description={description}>
+  <PageHeader eyebrow="Legal" title={title}>
+    <Fragment slot="meta">{meta}</Fragment>
+  </PageHeader>
+
+  <main class="content" id="main">
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">Contents</p>
+      <ol class="toc-list">
+        {toc.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ol>
+    </nav>
+
+    <Prose><slot /></Prose>
+  </main>
+</BaseLayout>
+
+<style>
+  .content {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--sp-12) var(--sp-6) var(--sp-20);
+  }
+
+  .toc {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5) var(--sp-6);
+    margin-bottom: var(--sp-12);
+  }
+
+  .toc-title {
+    font-size: var(--text-footnote);
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--label-secondary);
+    margin-bottom: var(--sp-3);
+  }
+
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .toc-list a {
+    font-size: var(--text-subhead);
+    color: var(--system-blue);
+  }
+
+  .toc-list a:hover { text-decoration: underline; }
+</style>

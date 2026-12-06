@@ -1,0 +1,44 @@
+---
+import { DOWNLOAD_URL } from '../consts';
+
+interface Props {
+  size?: 'lg' | 'sm';
+}
+
+const { size = 'lg' } = Astro.props;
+---
+
+<a href={DOWNLOAD_URL} class:list={['appstore-badge', size]} aria-label="Download on the App Store">
+  <span class="appstore-badge-icon" aria-hidden="true">&#xF8FF;</span>
+  <div class="appstore-badge-text">
+    <div class="label">Download on the</div>
+    <div class="store">App Store</div>
+  </div>
+</a>
+
+<style>
+  .appstore-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    height: 52px;
+    padding: 0 var(--sp-5);
+    background: var(--label-primary);
+    color: var(--bg-primary);
+    border-radius: 14px;
+    transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+
+  .appstore-badge:hover { opacity: 0.85; }
+  .appstore-badge:active { transform: scale(0.97); }
+
+  .appstore-badge-icon { font-size: 28px; line-height: 1; }
+
+  .appstore-badge-text { text-align: left; }
+  .appstore-badge-text .label { font-size: 10px; font-weight: var(--font-regular); opacity: .75; letter-spacing: 0.04em; }
+  .appstore-badge-text .store { font-size: var(--text-body); font-weight: var(--font-semibold); }
+
+  .appstore-badge.sm { font-size: 14px; }
+  .appstore-badge.sm .appstore-badge-icon { font-size: 22px; }
+  .appstore-badge.sm .store { font-size: 15px; }
+</style>

@@ -1,2 +1,12 @@
 .DS_Store
 .claude/
+
+# Astro
+dist/
+.astro/
+node_modules/
+
+# Logs / env
+npm-debug.log*
+.env
+.env.*

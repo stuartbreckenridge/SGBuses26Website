@@ -1,0 +1,24 @@
+---
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import TagList from '../../../components/TagList.astro';
+import { getPosts, getTags } from '../../../lib/blog';
+
+const tags = getTags(await getPosts());
+const counts = Object.fromEntries(tags.map((t) => [t.tag, t.count]));
+---
+
+<BlogLayout
+  title="Tags — Singapore Buses Blog"
+  description="Browse Singapore Buses blog posts by topic."
+  eyebrow="Blog"
+  heading="Tags"
+  back={{ href: '/blog/', label: '← Blog' }}
+>
+  {tags.length > 0
+    ? <TagList tags={tags.map((t) => t.tag)} counts={counts} />
+    : <p class="empty">No tags yet.</p>}
+</BlogLayout>
+
+<style>
+  .empty { color: var(--label-secondary); }
+</style>

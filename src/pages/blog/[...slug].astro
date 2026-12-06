@@ -1,0 +1,92 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import Prose from '../../components/Prose.astro';
+import TagList from '../../components/TagList.astro';
+import AppStoreBadge from '../../components/AppStoreBadge.astro';
+import { formatDate, getPosts, type Post } from '../../lib/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const { Content } = await render(post);
+---
+
+<BlogLayout
+  title={`${title} — Singapore Buses Blog`}
+  description={description}
+  ogTitle={title}
+  ogType="article"
+  publishedTime={pubDate}
+  modifiedTime={updatedDate}
+  eyebrow="Blog"
+  heading={title}
+  back={{ href: '/blog/', label: '← Blog' }}
+>
+  <Fragment slot="meta">
+    <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+    {updatedDate && (
+      <> · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>
+    )}
+  </Fragment>
+
+  <article>
+    <Prose><Content /></Prose>
+
+    {tags.length > 0 && (
+      <footer class="post-tags">
+        <TagList tags={tags} />
+      </footer>
+    )}
+  </article>
+
+  <aside class="cta" aria-label="Download Singapore Buses">
+    <div>
+      <p class="cta-title">Singapore Buses</p>
+      <p class="cta-desc">Real-time arrivals, interactive maps, and route discovery for Singapore's bus network.</p>
+    </div>
+    <AppStoreBadge size="sm" />
+  </aside>
+</BlogLayout>
+
+<style>
+  .post-tags {
+    margin-top: var(--sp-10);
+    padding-top: var(--sp-6);
+    border-top: 0.5px solid var(--separator);
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    flex-wrap: wrap;
+    margin-top: var(--sp-12);
+    padding: var(--sp-6);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+  }
+
+  .cta-title {
+    font-size: var(--text-headline);
+    font-weight: var(--font-semibold);
+    margin-bottom: var(--sp-1);
+  }
+
+  .cta-desc {
+    font-size: var(--text-subhead);
+    color: var(--label-secondary);
+    line-height: var(--lh-relaxed);
+    max-width: 420px;
+  }
+</style>

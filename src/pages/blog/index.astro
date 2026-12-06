@@ -1,0 +1,58 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import PostList from '../../components/PostList.astro';
+import TagList from '../../components/TagList.astro';
+import { getPosts, getTags } from '../../lib/blog';
+import { BLOG_DESCRIPTION, BLOG_TITLE } from '../../consts';
+
+const posts = await getPosts();
+const tags = getTags(posts);
+---
+
+<BlogLayout
+  title={BLOG_TITLE}
+  description={BLOG_DESCRIPTION}
+  eyebrow="Blog"
+  heading="News & Notes"
+>
+  <PostList posts={posts} />
+
+  {tags.length > 0 && (
+    <aside class="browse" aria-labelledby="browse-title">
+      <h2 class="browse-title" id="browse-title">Browse by tag</h2>
+      <TagList tags={tags.map((t) => t.tag)} />
+      <p class="links">
+        <a href="/blog/tags/">All tags</a>
+        <a href="/blog/rss.xml">RSS feed</a>
+      </p>
+    </aside>
+  )}
+</BlogLayout>
+
+<style>
+  .browse {
+    margin-top: var(--sp-16);
+    padding: var(--sp-6);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+  }
+
+  .browse-title {
+    font-size: var(--text-footnote);
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--label-secondary);
+    margin-bottom: var(--sp-4);
+  }
+
+  .links {
+    display: flex;
+    gap: var(--sp-5);
+    margin-top: var(--sp-5);
+    font-size: var(--text-subhead);
+  }
+
+  .links a { color: var(--system-blue); }
+  .links a:hover { text-decoration: underline; }
+</style>

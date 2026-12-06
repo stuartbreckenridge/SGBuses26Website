@@ -1,0 +1,33 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, getTags, tagSlug, type Post } from '../../../lib/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return getTags(posts).map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: { tag, posts: posts.filter((p) => p.data.tags.some((t) => tagSlug(t) === slug)) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+const count = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
+---
+
+<BlogLayout
+  title={`Posts tagged “${tag}” — Singapore Buses Blog`}
+  description={`Singapore Buses blog posts tagged “${tag}”.`}
+  eyebrow="Tag"
+  heading={tag}
+  intro={count}
+  back={{ href: '/blog/tags/', label: '← All tags' }}
+>
+  <PostList posts={posts} />
+</BlogLayout>
