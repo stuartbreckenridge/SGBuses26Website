@@ -11,7 +11,7 @@ npm run build     # type-check (astro check) + build to dist/
 npm run preview   # serve the production build
 ```
 
-Pushing to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`
+The in-browser editor lives at `/admin` (see below). Pushing to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`
 (repo **Settings → Pages → Source** must be set to **GitHub Actions**).
 
 ## Writing a blog post
@@ -54,16 +54,21 @@ import ScreenshotRow from '../../components/mdx/ScreenshotRow.astro';
 
 Images and other static files go in `public/` and are referenced from the site root (`/Screenshots/…`).
 
-## Writing from an iPad (no terminal)
+## Writing from an iPad (browser editor)
 
-Everything runs on GitHub, so Safari or the GitHub app is enough:
+Open **https://singaporebuses.app/admin/** (Safari → Share → *Add to Home Screen* for an app-like icon).
+It's [Sveltia CMS](https://github.com/sveltia/sveltia-cms): a visual Markdown editor that commits to this repo.
 
-1. **Create a draft** — repo → **Actions → New blog post → Run workflow**. Enter a title (description, tags and MDX are optional). A draft is committed to `main`; the run summary links straight to it.
-2. **Write** — open the file in [github.dev](https://github.dev) (open the repo in Safari and press `.`, or use the link in the run summary). It's VS Code in the browser with Markdown preview (`⌘⇧V`). Commit changes from the Source Control tab. Drafts stay unpublished.
-   To add images, drag them into `public/` in the github.dev file tree and reference them as `/name.png`.
-3. **Publish** — **Actions → Publish blog post → Run workflow**, enter the slug (the filename without `.md`/`.mdx`). It sets `draft: false`, stamps today's `pubDate`, commits, and deploys.
+**One-time sign-in:** choose *Sign in with GitHub → Use a personal access token*, and paste a
+[fine-grained token](https://github.com/settings/personal-access-tokens/new) limited to this repository with
+**Contents: Read and write**. It's stored in the browser only.
 
-You can also publish by hand: change `draft: true` to `false` and commit to `main`.
+Then: **Blog posts → New post**, write, and use the **Draft** switch. Saving commits to `main`
+(and deploys in about a minute); a post with Draft on is committed but not published.
+Images dragged into the editor go to `public/images/blog/`.
+
+Notes: the editor lists `.md` posts only (`.mdx` posts still work on the site, but edit them in a code editor).
+The editor script is loaded from unpkg, pinned to a version in `public/admin/index.html`.
 
 ## Structure
 

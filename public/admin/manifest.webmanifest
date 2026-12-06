@@ -1,0 +1,8 @@
+{
+  "name": "Singapore Buses Blog Editor",
+  "short_name": "Blog Editor",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "icons": [{ "src": "/Icon/400x400bb-75.webp", "sizes": "400x400", "type": "image/webp" }]
+}

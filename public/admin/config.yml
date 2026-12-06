@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: stuartbreckenridge/sgbuses26website
+  branch: main
+
+# Saving commits straight to main. Posts with "Draft" on are not published.
+publish_mode: simple
+
+media_folder: public/images/blog
+public_folder: /images/blog
+
+site_url: https://singaporebuses.app
+display_url: https://singaporebuses.app/blog/
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Post
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    sortable_fields: [pubDate, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Description, widget: text, hint: One sentence for the post list, RSS and link previews. }
+      - { name: pubDate, label: Publish date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, format: "YYYY-MM-DD" }
+      - { name: updatedDate, label: Updated date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, format: "YYYY-MM-DD", required: false }
+      - { name: tags, label: Tags, widget: list, required: false, default: [] }
+      - { name: draft, label: Draft (hidden from the live site), widget: boolean, default: true }
+      - { name: body, label: Body, widget: markdown }
