@@ -59,7 +59,7 @@ Images and other static files go in `public/` and are referenced from the site r
 Open **https://singaporebuses.app/admin/** (Safari → Share → *Add to Home Screen* for an app-like icon).
 It's [Sveltia CMS](https://github.com/sveltia/sveltia-cms): a visual Markdown editor that commits to this repo.
 
-**One-time sign-in:** choose *Sign in with GitHub → Use a personal access token*, and paste a
+**One-time sign-in:** ignore the *Sign in with GitHub* button (that's OAuth and needs a proxy; it redirects to Netlify). Use the **Sign In Using Access Token** link instead and paste a
 [fine-grained token](https://github.com/settings/personal-access-tokens/new) limited to this repository with
 **Contents: Read and write**. It's stored in the browser only.
 
